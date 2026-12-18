@@ -104,6 +104,12 @@
   color: #f87171;
 }
 
+.btnsDisplay{
+  display: flex;
+  gap: 10px;
+
+}
+
 @media (max-width: 768px) {
   .page {
     padding: 84px 16px 40px;

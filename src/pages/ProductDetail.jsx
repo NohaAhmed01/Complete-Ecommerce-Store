@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useCart } from "../contexts/CartContext";
+
 import Loader from "../components/Loader/Loader";
 import ProductGallery from "../components/ProductGallery/ProductGallery";
 import ProductReviews from "../components/ProductReviews/ProductReviews";
@@ -11,6 +13,8 @@ function ProductDetail() {
   const [item, setItem] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const { addToCart, updateQuantity, checkItemInCart, ItemCount} = useCart();
 
   useEffect(() => {
     async function fetchProduct() {
@@ -51,7 +55,8 @@ function ProductDetail() {
   const isLowStock =
     !isOutOfStock &&
     (item.availabilityStatus === "Low Stock" || item.stock <= 10);
-
+    
+  const showAddButton = checkItemInCart(item);
   return (
     <div className={styles.page}>
       <div className={styles.layout}>
@@ -104,10 +109,34 @@ function ProductDetail() {
               <p className={styles.inStock}>{item.availabilityStatus}</p>
             )
           )}
-
-          <Button type="addToCart" disabled={isOutOfStock}>
-            Add To Cart
-          </Button>
+          <div className={styles.btnsDisplay}>
+            {!showAddButton&& (<Button
+              type="addToCart"
+              disabled={isOutOfStock}
+              onClick={() => addToCart(item)}
+            >
+              Add To Cart
+            </Button>)
+            }
+            {showAddButton&&<>
+              <Button
+              type="quantity"
+              disabled={isOutOfStock}
+              onClick={() => updateQuantity(item, "+")}
+            >
+              +
+            </Button>
+            {ItemCount(item)}
+            <Button
+              type="quantity"
+              disabled={isOutOfStock}
+              onClick={() => updateQuantity(item, "-")}
+            >
+              {ItemCount(item) === 1 ? "🗑️" : "-"}
+              
+            </Button>
+            </>}
+          </div>
         </div>
       </div>
 

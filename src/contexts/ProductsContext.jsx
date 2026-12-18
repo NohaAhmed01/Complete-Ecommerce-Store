@@ -58,7 +58,6 @@ function ProductsContext({ children }) {
       }),
     [products, categoriesParams, priceRangeParams, search],
   );
-
   //a helper function that handles all url params updates logic
   function updateSearchParams(updates) {
     const params = new URLSearchParams(searchParams);
@@ -109,6 +108,14 @@ function ProductsContext({ children }) {
     });
   }
 
+  function handleSearchPagination(targetValue) {
+  if(filteredProducts.length==1) {console.log("no such product", search)}
+    setSearch(targetValue);
+    updateSearchParams({
+      page: 1,
+    });
+  }
+
   return (
     <Context.Provider
       value={{
@@ -118,7 +125,7 @@ function ProductsContext({ children }) {
         maxPrice,
         minPrice,
         search,
-        setSearch,
+        handleSearchPagination,
         categoriesParams,
         toggleCategory,
         priceRangeParams,

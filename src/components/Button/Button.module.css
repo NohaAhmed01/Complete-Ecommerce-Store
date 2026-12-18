@@ -10,6 +10,16 @@
 .addToCart {
     width: stretch;
 }
+.quantity{
+    width: fit-content;
+    height: fit-content;
+    padding: 2% 3%;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--primary-color);
+}
 
 .active {
     background-color: var(--primary-color);
