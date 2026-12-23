@@ -21,10 +21,12 @@ import ScrollToTop from "./components/ScrollToTop";
 import Loader from "./components/Loader/Loader";
 
 import { ProductsContext } from "./contexts/ProductsContext";
+import { CartContext } from "./contexts/CartContext";
 
 function App() {
   return (
     <BrowserRouter>
+    <CartContext>
       <ProductsContext>
         <ScrollToTop />
         <Suspense fallback={<Loader />}>
@@ -40,6 +42,7 @@ function App() {
         </Routes>
         </Suspense>
       </ProductsContext>
+      </CartContext>
     </BrowserRouter>
   );
 }

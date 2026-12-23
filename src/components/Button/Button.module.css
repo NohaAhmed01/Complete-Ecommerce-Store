@@ -11,6 +11,21 @@
     width: stretch;
 }
 
+.addToCart:active:not(:disabled) {
+    transform: scale(0.97);
+    background-color: var(--darker-primary);
+}
+.quantity{
+    width: fit-content;
+    height: fit-content;
+    padding: 2% 3%;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--primary-color);
+}
+
 .active {
     background-color: var(--primary-color);
 }
@@ -33,4 +48,13 @@
     opacity: 0.5;
     cursor: not-allowed;
     border-color: var(--dark-background);
+}
+
+.disabled:hover {
+    background-color: transparent;
+}
+
+.quantity.disabled,
+.quantity.disabled:hover {
+    background-color: var(--primary-color);
 }

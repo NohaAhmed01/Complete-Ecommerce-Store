@@ -104,6 +104,59 @@
   color: #f87171;
 }
 
+.btnsDisplay {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btnsDisplay button {
+  margin: 0;
+}
+
+.quantityControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--primary-color);
+  border-radius: 999px;
+  padding: 4px;
+}
+
+.quantityControls button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+.quantityValue {
+  min-width: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.stockNote {
+  font-size: 0.875rem;
+  color: #fbbf24;
+}
+
+.pop {
+  animation: pop 0.35s ease;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.97);
+  }
+  45% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
 @media (max-width: 768px) {
   .page {
     padding: 84px 16px 40px;

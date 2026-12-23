@@ -40,6 +40,51 @@
     }
 }
 
+.right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    z-index: 1001;
+}
+
+.cartLink {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    border-radius: 50%;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.cartLink:hover {
+    color: var(--light-color);
+    transform: translateY(-1px);
+}
+
+.cartLink:focus-visible {
+    outline: 2px solid var(--light-color);
+    outline-offset: 3px;
+}
+
+.badge {
+    position: absolute;
+    top: 2px;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background-color: var(--primary-color);
+    color: var(--light-color);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+    pointer-events: none;
+}
+
 .logoLink {
     display: flex;
     align-items: center;

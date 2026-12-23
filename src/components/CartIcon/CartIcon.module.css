@@ -1,0 +1,12 @@
+
+nav .emptyIcon{
+    width: 30px;
+    height: 30px;
+}
+
+.emptyIcon {
+    width: 72px;
+    height: 72px;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
