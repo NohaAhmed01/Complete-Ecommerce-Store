@@ -1,12 +1,28 @@
 import { createContext, useContext, useState, useEffect } from "react";
 const Context = createContext();
 
-function CartContext({ children }) {
-  const [cart, setCart] = useState(() => {
-    const savedCart = localStorage.getItem("cart");
+function stockLimit(product) {
+  if (!product || typeof product.stock !== "number") return null;
+  return product.stock;
+}
 
-    return savedCart ? JSON.parse(savedCart) : [];
-  });
+function isUnavailable(product) {
+  if (!product) return true;
+  return product.availabilityStatus === "Out of Stock" || product.stock === 0;
+}
+
+function readSavedCart() {
+  try {
+    const savedCart = localStorage.getItem("cart");
+    const parsed = savedCart ? JSON.parse(savedCart) : [];
+    return parsed;
+  } catch {
+    return [];
+  }
+}
+
+function CartContext({ children }) {
+  const [cart, setCart] = useState(readSavedCart);
 
   useEffect(() => {
     localStorage.setItem("cart", JSON.stringify(cart));
@@ -14,9 +30,14 @@ function CartContext({ children }) {
 
   function addToCart(product) {
     setCart((prevCart) => {
+      if (!product || isUnavailable(product)) return prevCart;
+
       const existingProduct = prevCart.find((item) => item.id === product.id);
+      const limit = stockLimit(product);
 
       if (existingProduct) {
+        if (limit !== null && existingProduct.quantity >= limit) return prevCart;
+
         return prevCart.map((item) =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
@@ -33,19 +54,25 @@ function CartContext({ children }) {
   }
 
   function updateQuantity(product, update) {
-    setCart((prevCart) =>
-      prevCart
+    setCart((prevCart) => {
+      if (!product) return prevCart;
+
+      return prevCart
         .map((item) => {
           //skip the un updated items
           if (item.id !== product.id) return item;
 
-          const newQuantity =
-            update === "+" ? item.quantity + 1 : item.quantity - 1;
+          if (update === "+") {
+            const limit = stockLimit(product);
+            if (isUnavailable(product) && limit !== null && item.quantity >= limit) return item;
 
-          return { ...item, quantity: newQuantity };
+            return { ...item, quantity: item.quantity + 1 };
+          }
+
+          return { ...item, quantity: item.quantity - 1 };
         })
-        .filter((item) => item.quantity > 0),
-    );
+        .filter((item) => item.quantity > 0);
+    });
   }
 
   function checkItemInCart(product) {
@@ -63,6 +90,21 @@ function CartContext({ children }) {
     (total, item) => total + item.price * item.quantity,
     0,
   ).toFixed(2);
+
+  const totalQuantity = cart.reduce(
+    (total, item) => total + (item.quantity || 0),
+    0,
+  );
+
+  function canIncrease(product) {
+    if (!product || isUnavailable(product)) return false;
+
+    const quantity = cart.find((item) => item.id === product.id)?.quantity ?? 0;
+    const limit = stockLimit(product);
+
+    if (limit === null) return true;
+    return quantity < limit;
+  }
   
   return (
     <Context.Provider
@@ -73,7 +115,10 @@ function CartContext({ children }) {
         updateQuantity,
         checkItemInCart,
         ItemCount,
-        totalPrice
+        canIncrease,
+        isUnavailable,
+        totalPrice,
+        totalQuantity,
       }}
     >
       {children}

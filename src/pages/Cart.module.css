@@ -1,11 +1,260 @@
 .page {
-  padding: 80px 24px 60px;
-  max-width: 800px;
+  padding: 150px 24px 60px;
+  max-width: 1100px;
   margin: 0 auto;
 }
 
-@media (max-width: 600px) {
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.header h1 {
+  font-size: 2.4rem;
+}
+
+.count {
+  font-size: 1.05rem;
+  opacity: 0.85;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 32px;
+  align-items: start;
+}
+
+.items {
+  list-style: none;
+  min-width: 0;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 250, 242, 0.22);
+}
+
+.thumb {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 16px;
+  background-color: var(--dark-background);
+}
+
+.itemInfo {
+  min-width: 0;
+}
+
+.itemTitle {
+  font-size: 1.15rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.itemTitle a {
+  color: var(--light-color);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.itemTitle a:hover {
+  color: var(--primary-color);
+}
+
+.unitPrice {
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+.itemActions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+}
+
+.quantity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantity button {
+  margin: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+
+.quantityValue {
+  min-width: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.lineTotal {
+  font-weight: 600;
+  margin-left: auto;
+}
+
+.lineLabel {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.remove {
+  background: transparent;
+  border: none;
+  color: var(--light-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 8px 4px;
+}
+
+.remove:hover,
+.remove:focus-visible {
+  background-color: transparent;
+  color: var(--darker-primary);
+}
+
+.summary {
+  background-color: var(--dark-background);
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 110px;
+}
+
+.summary h2 {
+  font-size: 1.35rem;
+  margin-bottom: 4px;
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 1rem;
+}
+
+.summaryTotal {
+  border-top: 1px solid rgba(255, 250, 242, 0.2);
+  padding-top: 14px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.summary button {
+  width: 100%;
+  margin: 6px 0 0;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 48px 16px 24px;
+}
+
+.emptyIcon {
+  width: 72px;
+  height: 72px;
+  color: var(--primary-color);
+  margin-bottom: 8px;
+}
+
+.emptyTitle {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.emptyHint {
+  opacity: 0.8;
+  max-width: 320px;
+}
+
+.continue {
+  display: inline-block;
+  margin-top: 12px;
+  background-color: var(--primary-color);
+  color: var(--light-color);
+  padding: 12px 28px;
+  border-radius: 20px;
+  border: 1px solid var(--primary-color);
+  font-weight: 600;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.continue:hover {
+  background-color: var(--darker-primary);
+  transform: translateY(-1px);
+}
+
+@media (min-width: 800px) {
+  .item {
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+  }
+
+  .itemActions {
+    grid-column: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+  }
+
+  .lineTotal {
+    min-width: 88px;
+    text-align: right;
+  }
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
   .page {
     padding: 84px 16px 40px;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .thumb {
+    width: 76px;
+    height: 76px;
+  }
+
+  .item {
+    grid-template-columns: 76px minmax(0, 1fr);
   }
 }

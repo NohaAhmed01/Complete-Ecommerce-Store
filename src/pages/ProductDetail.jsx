@@ -14,7 +14,8 @@ function ProductDetail() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const { addToCart, updateQuantity, checkItemInCart, ItemCount} = useCart();
+  const { addToCart, updateQuantity, checkItemInCart, ItemCount, canIncrease } = useCart();
+  const [justAdded, setJustAdded] = useState(false);
 
   useEffect(() => {
     async function fetchProduct() {
@@ -36,6 +37,13 @@ function ProductDetail() {
     fetchProduct();
   }, [id]);
 
+  useEffect(() => {
+    if (!justAdded) return;
+
+    const timer = setTimeout(() => setJustAdded(false), 350);
+    return () => clearTimeout(timer);
+  }, [justAdded]);
+
   if (isLoading) return <Loader />;
   if (error || !item) {
     return (
@@ -56,7 +64,16 @@ function ProductDetail() {
     !isOutOfStock &&
     (item.availabilityStatus === "Low Stock" || item.stock <= 10);
     
-  const showAddButton = checkItemInCart(item);
+  const inCart = Boolean(checkItemInCart(item));
+  const quantity = ItemCount(item);
+  const atStockLimit = !canIncrease(item);
+
+  function handleAddToCart() {
+    if (isOutOfStock || atStockLimit) return;
+    addToCart(item);
+    setJustAdded(true);
+  }
+
   return (
     <div className={styles.page}>
       <div className={styles.layout}>
@@ -109,34 +126,42 @@ function ProductDetail() {
               <p className={styles.inStock}>{item.availabilityStatus}</p>
             )
           )}
-          <div className={styles.btnsDisplay}>
-            {!showAddButton&& (<Button
-              type="addToCart"
-              disabled={isOutOfStock}
-              onClick={() => addToCart(item)}
-            >
-              Add To Cart
-            </Button>)
-            }
-            {showAddButton&&<>
+          <div className={`${styles.btnsDisplay} ${justAdded ? styles.pop : ""}`}>
+            {!inCart ? (
               <Button
-              type="quantity"
-              disabled={isOutOfStock}
-              onClick={() => updateQuantity(item, "+")}
-            >
-              +
-            </Button>
-            {ItemCount(item)}
-            <Button
-              type="quantity"
-              disabled={isOutOfStock}
-              onClick={() => updateQuantity(item, "-")}
-            >
-              {ItemCount(item) === 1 ? "🗑️" : "-"}
-              
-            </Button>
-            </>}
+                type="addToCart"
+                disabled={isOutOfStock}
+                onClick={handleAddToCart}
+              >
+                {isOutOfStock ? "Out of Stock" : "Add To Cart"}
+              </Button>
+            ) : (
+              <div className={styles.quantityControls}>
+                <Button
+                  type="quantity"
+                  aria-label="Decrease quantity"
+                  onClick={() => updateQuantity(item, "-")}
+                >
+                  -
+                </Button>
+                <span className={styles.quantityValue} aria-live="polite">
+                  {quantity}
+                </span>
+                <Button
+                  type="quantity"
+                  aria-label="Increase quantity"
+                  disabled={atStockLimit}
+                  title={atStockLimit ? "Reached available stock" : "Increase quantity"}
+                  onClick={() => updateQuantity(item, "+")}
+                >
+                  +
+                </Button>
+              </div>
+            )}
           </div>
+          {inCart && atStockLimit && !isOutOfStock && (
+            <p className={styles.stockNote}>Maximum available quantity reached</p>
+          )}
         </div>
       </div>
 

@@ -10,6 +10,11 @@
 .addToCart {
     width: stretch;
 }
+
+.addToCart:active:not(:disabled) {
+    transform: scale(0.97);
+    background-color: var(--darker-primary);
+}
 .quantity{
     width: fit-content;
     height: fit-content;
@@ -43,4 +48,13 @@
     opacity: 0.5;
     cursor: not-allowed;
     border-color: var(--dark-background);
+}
+
+.disabled:hover {
+    background-color: transparent;
+}
+
+.quantity.disabled,
+.quantity.disabled:hover {
+    background-color: var(--primary-color);
 }

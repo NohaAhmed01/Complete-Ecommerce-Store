@@ -1,12 +1,19 @@
 import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
+import { useCart } from "../../contexts/CartContext";
 import styles from "./Navbar.module.css";
 import logo from "/logo.png";
+import CartIcon from "../CartIcon/CartIcon";
 
 function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+  const { totalQuantity } = useCart();
+  const cartLabel =
+    totalQuantity > 0
+      ? `Shopping cart, ${totalQuantity} ${totalQuantity === 1 ? "item" : "items"}`
+      : "Shopping cart";
 
   useEffect(() => {
     function handleScroll() {
@@ -72,10 +79,23 @@ function Navbar() {
         <li>
           <NavLink to="about">About</NavLink>
         </li>
-        <li>
-          <NavLink to="cart">Cart</NavLink>
-        </li>
+        <div className={styles.right}>
+        <NavLink
+          to="/cart"
+          className={styles.cartLink}
+          aria-label={cartLabel}
+          onClick={() => setMenuOpen(false)}
+        >
+          <CartIcon />
+          {totalQuantity > 0 && (
+            <span className={styles.badge}>
+              {totalQuantity > 99 ? "99+" : totalQuantity}
+            </span>
+          )}
+        </NavLink>
+      </div>
       </ul>
+
     </nav>
   );
 }
