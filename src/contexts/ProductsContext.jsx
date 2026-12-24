@@ -6,12 +6,16 @@ const Context = createContext();
 function ProductsContext({ children }) {
   const [products, setProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(false);
   useEffect(function () {
     async function fetchData() {
       try {
         setIsLoading(true);
+        setError(false);
         const res = await fetch("https://dummyjson.com/products");
         const data = await res.json();
+        if(!res.ok)
+          setError(true);
         setProducts(data.products);
       } catch (error) {
         console.error("some error happened");

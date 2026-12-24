@@ -65,11 +65,7 @@ function CartContext({ children }) {
 
           if (update === "+") {
             const limit = stockLimit(product);
-            if (
-              isUnavailable(product) &&
-              limit !== null &&
-              item.quantity >= limit
-            )
+            if (isUnavailable(product) || (limit !== null && item.quantity >= limit))
               return item;
 
             return { ...item, quantity: item.quantity + 1 };
