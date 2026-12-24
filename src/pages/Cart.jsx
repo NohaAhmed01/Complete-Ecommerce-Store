@@ -9,7 +9,7 @@ function formatPrice(value) {
 }
 
 function Cart() {
-  const { cart, updateQuantity, removeFromCart, canIncrease, totalPrice, totalQuantity } =
+  const { cart, updateQuantity, removeFromCart, canIncrease,getDiscountedPrice, totalPrice, totalQuantity } =
     useCart();
 
   const itemLabel = totalQuantity === 1 ? "item" : "items";
@@ -40,7 +40,7 @@ function Cart() {
             {cart.map((item) => {
               const title = item.title || "Untitled product";
               const image = item.thumbnail || item.images?.[0];
-              const lineTotal = (Number(item.price) || 0) * (item.quantity || 0);
+              const lineTotal = (Number(getDiscountedPrice(item)) || 0) * (item.quantity || 0);
               const atStockLimit = !canIncrease(item);
 
               return (
@@ -55,7 +55,7 @@ function Cart() {
                     <h2 className={styles.itemTitle}>
                       <Link to={`/products/${item.id}`}>{title}</Link>
                     </h2>
-                    <p className={styles.unitPrice}>{formatPrice(item.price)}</p>
+                    <p className={styles.unitPrice}>{formatPrice(getDiscountedPrice(item))}</p>
                   </div>
 
                   <div className={styles.itemActions}>

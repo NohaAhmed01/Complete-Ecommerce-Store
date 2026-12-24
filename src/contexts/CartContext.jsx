@@ -36,7 +36,8 @@ function CartContext({ children }) {
       const limit = stockLimit(product);
 
       if (existingProduct) {
-        if (limit !== null && existingProduct.quantity >= limit) return prevCart;
+        if (limit !== null && existingProduct.quantity >= limit)
+          return prevCart;
 
         return prevCart.map((item) =>
           item.id === product.id
@@ -64,7 +65,12 @@ function CartContext({ children }) {
 
           if (update === "+") {
             const limit = stockLimit(product);
-            if (isUnavailable(product) && limit !== null && item.quantity >= limit) return item;
+            if (
+              isUnavailable(product) &&
+              limit !== null &&
+              item.quantity >= limit
+            )
+              return item;
 
             return { ...item, quantity: item.quantity + 1 };
           }
@@ -85,11 +91,20 @@ function CartContext({ children }) {
 
     return cart.find((item) => item?.id === product.id)?.quantity ?? 0;
   }
+  function getDiscountedPrice(item) {
+    const hasDiscount = item.discountPercentage > 0;
+    const discountedPrice = hasDiscount
+      ? item.price - (item.price * item.discountPercentage) / 100
+      : item.price;
 
-  const totalPrice = cart.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0,
-  ).toFixed(2);
+    return discountedPrice;
+  }
+  const totalPrice = cart
+    .reduce(
+      (total, item) => total + getDiscountedPrice(item) * item.quantity,
+      0,
+    )
+    .toFixed(2);
 
   const totalQuantity = cart.reduce(
     (total, item) => total + (item.quantity || 0),
@@ -105,7 +120,7 @@ function CartContext({ children }) {
     if (limit === null) return true;
     return quantity < limit;
   }
-  
+
   return (
     <Context.Provider
       value={{
@@ -117,6 +132,7 @@ function CartContext({ children }) {
         ItemCount,
         canIncrease,
         isUnavailable,
+        getDiscountedPrice,
         totalPrice,
         totalQuantity,
       }}
